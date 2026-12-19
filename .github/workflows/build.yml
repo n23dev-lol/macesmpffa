@@ -1,0 +1,60 @@
+name: Build MaceSMP FFA
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build with Maven
+        run: mvn -B clean package
+
+      - name: Upload plugin jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: MaceSMP-1.0.0-FFA
+          path: target/MaceSMP-1.0.0-FFA.jar
+          if-no-files-found: error
+
+      - name: Build resource pack zip
+        run: |
+          cd resourcepack
+          zip -X -r ../MaceSMP-pack.zip pack.mcmeta pack.png assets
+
+      - name: Upload resource pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: MaceSMP-pack
+          path: MaceSMP-pack.zip
+          if-no-files-found: error
+
+      # Release "latest": the jar and the matching resource pack, built together so they always agree.
+      - name: Publish release (jar + pack)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          SHA=$(sha1sum MaceSMP-pack.zip | cut -d' ' -f1)
+          gh release delete latest --cleanup-tag -y || true
+          gh release create latest target/MaceSMP-1.0.0-FFA.jar MaceSMP-pack.zip \
+            --title "MaceSMP FFA latest build" \
+            --notes "Resource pack SHA-1: $SHA" \
+            --target "${{ github.sha }}"
