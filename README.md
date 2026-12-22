@@ -13,6 +13,7 @@ FFA version of MaceSMP. Any number of players can use the same ability, each pla
 - **Death**: the Mace vanishes (never drops, never kept, even with keepInventory). The next kit gives a new one.
 - **Rules**: a Mace cannot be dropped, stored in chests, ender chests, shulkers, hoppers, item frames, armor stands or bundles, and cannot be enchanted, renamed, repaired or modified. It is unbreakable. Extra copies are removed so a player never has two.
 - **Thunder** only calls lightning on fully recharged hits (no autoclicker spam). **Blast** explosions never break blocks.
+- **Cursed Domain** blocks wind charges in and into the dome. **Sovereign**'s Time Stop stops frozen players from placing anything (blocks, cobwebs, buckets, boats).
 - **Admin**: `/macesmp give|remove|status|pack|reload`. `status` lists which online players use which ability.
 - **Texture pack** (`resourcepack/`) with a custom model per ability, set in `config.yml` under `resource-pack`.
 
