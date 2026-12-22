@@ -117,7 +117,7 @@ abilities:
     passive-radius: 8.0
     passive-slowness-amplifier: 1   # 0 = Slowness I
     ult-cooldown: 150
-    ult-duration: 7
+    ult-duration: 15
     ult-radius: 18.0
     ult-freeze-ticks: 140
     freeze-target-cooldown-seconds: 20   # same target cannot be frozen again before this
@@ -129,7 +129,7 @@ abilities:
     bonus-damage-per-mark: 0.04     # +4% damage per mark
     slowness-seconds: 4
     slowness-amplifier: 1
-    burst-true-damage: 6.0
+    burst-true-damage: 8.0
     ult-cooldown: 180
     ult-duration: 20
     ult-radius: 16.0
@@ -137,8 +137,8 @@ abilities:
     ult-caster-speed-amplifier: 1
     ult-weakness-amplifier: 9       # high enough that trapped players cannot do damage
     ult-no-damage: true             # trapped players' melee hits deal no damage at all
-    ult-slowness-amplifier: 2       # 2 = Slowness III
-    ult-nausea-seconds: 8           # Nausea is refreshed while trapped
+    ult-slowness-amplifier: 5       # 2 = Slowness III
+    ult-nausea-seconds: 15           # Nausea is refreshed while trapped
     ult-initial-marks: 1            # Curse Marks placed on every trapped player
     dome-particles-per-pass: 80     # red dome particle budget per 4 ticks (lower = lighter)
     ult-shield-break-ticks: 100
@@ -159,9 +159,9 @@ resource-pack:
 # FFA: every player carries one Mace, handed out by a kit (PlayerKits runs: macesmp give %player% <ability>).
 # A Mace is lost on death and can never be dropped.
 mace:
-  damage-cap: 40.0         # a single Mace hit (smash included) can never deal more than this (20 hearts). 0 = no cap
+  damage-cap: 35         # a single Mace hit (smash included) can never deal more than this (20 hearts). 0 = no cap
   density-enabled: false   # true = Maces have Density, false = no Density
-  density-level: 2         # only used when density-enabled is true
+  density-level: 1         # only used when density-enabled is true
   wind-burst-enabled: true # true = Maces have Wind Burst, false = no Wind Burst
   wind-burst-level: 1      # only used when wind-burst-enabled is true
 
