@@ -78,14 +78,13 @@ public class BlastAbility extends MaceAbility {
         World w = center.getWorld();
         if (w == null) return;
         float power = (float) cfgD("ult-explosion-power", 3.5);
-        boolean breakBlocks = cfgB("ult-break-blocks", false);
         double reach = power * 2.0 + 2.0;
         // everyone the explosion can push: enemies get grounded afterwards, the caster keeps their velocity
         List<LivingEntity> enemies = targetsNear(owner, center, reach);
         Vector casterBefore = owner.getVelocity().clone();
         plugin.setBlastOwner(owner.getUniqueId());
         try {
-            w.createExplosion(center, power, false, breakBlocks);
+            w.createExplosion(center, power, false, false); // never breaks blocks, never sets fire
         } finally {
             plugin.setBlastOwner(null);
         }

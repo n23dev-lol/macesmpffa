@@ -82,7 +82,6 @@ abilities:
     ult-cooldown: 110
     ult-duration: 15
     ult-explosion-power: 4.5
-    ult-break-blocks: true
     ult-damage-cap: 17.0
     ult-shock-damage: 7.5
     ult-no-knockback: true          # enemies stay grounded inside the blast
